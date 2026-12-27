@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pub Praia | Beira-mar, boa comida e você</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      background: #F7F3EC;
+      color: #3A302A;
+      line-height: 1.7;
+    }
+
+    .demo-bar {
+      background: linear-gradient(90deg, #C89018, #E0A820, #C89018);
+      color: #fff;
+      text-align: center;
+      padding: 8px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    header {
+      background: rgba(58, 48, 42, 0.95);
+      padding: 15px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .logo-texto {
+      color: #F7F3EC;
+      font-size: 26px;
+      letter-spacing: 4px;
+      font-weight: 300;
+    }
+
+    .logo-texto span {
+      color: #C89018;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(58, 48, 42, 0.70), rgba(58, 48, 42, 0.80)), url('img/paisagem.jpg') center/cover no-repeat;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #F7F3EC;
+      padding: 40px 20px;
+    }
+
+    .hero-logo {
+      width: 140px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      color: #C89018;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin-bottom: 35px;
+      opacity: 0.92;
+    }
+
+    .botoes {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .btn-destaque {
+      background: linear-gradient(135deg, #C89018, #E0A820);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(200, 144, 24, 0.35);
+    }
+
+    .btn-contorno {
+      background: transparent;
+      border: 2px solid #F7F3EC;
+      color: #F7F3EC;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .secao-titulo {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .secao-titulo h2 {
+      font-size: 1.9rem;
+      color: #C89018;
+      margin-bottom: 10px;
+    }
+
+    .linha-dourada {
+      width: 70px;
+      height: 3px;
+      background: #C89018;
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    .sobre {
+      background: #F0E8DB;
+    }
+
+    .sobre-conteudo {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    .sobre-conteudo p {
+      margin-bottom: 15px;
+    }
+
+    .aviso-demo {
+      margin-top: 25px;
+      padding: 15px;
+      background: rgba(200, 144, 24, 0.12);
+      border-radius: 10px;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #806015;
+    }
+
+    .galeria {
+      background: #F7F3EC;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .foto-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      transition: transform 0.3s;
+    }
+
+    .foto-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .foto-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .foto-card-placeholder {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #C9B9A6, #B9A690);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .foto-card-info {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .foto-card-info h4 {
+      color: #3A302A;
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .foto-card-info p {
+      font-size: 14px;
+      color: #7A6F65;
+    }
+
+    .localizacao {
+      background: #3A302A;
+      color: #F7F3EC;
+    }
+
+    .localizacao .secao-titulo h2 {
+      color: #C89018;
+    }
+
+    .local-conteudo {
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .local-conteudo p {
+      margin-bottom: 8px;
+    }
+
+    .btn-mapa {
+      display: inline-block;
+      margin-top: 25px;
+      background: #C89018;
+      color: #fff;
+      padding: 13px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .btn-mapa:hover {
+      background: #E0A820;
+    }
+
+    .contato {
+      background: #F0E8DB;
+      text-align: center;
+    }
+
+    .contato p {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .btn-whats {
+      display: inline-block;
+      background: #25D366;
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 17px;
+      margin: 15px 0;
+      transition: background 0.3s;
+    }
+
+    .btn-whats:hover {
+      background: #20BA5A;
+    }
+
+    .telefone-grande {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #3A302A;
+      margin-top: 10px;
+    }
+
+    .horario {
+      margin-top: 25px;
+      padding-top: 25px;
+      border-top: 1px dashed #D1C5B5;
+    }
+
+    .horario p {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      background: #251F1B;
+      color: #B4ACA2;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 14px;
+    }
+
+    footer p {
+      margin-bottom: 5px;
+    }
+
+    footer .assinatura {
+      color: #C89018;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .whats-fixo {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: transform 0.3s;
+    }
+
+    .whats-fixo:hover {
+      transform: scale(1.1);
+    }
+
+    @media (min-width: 768px) {
+      .botoes {
+        flex-direction: row;
+        justify-content: center;
+        max-width: 500px;
+      }
+
+      .galeria-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-bar">✨ DEMONSTRAÇÃO • Pixel Code ✨</div>
+
+  <header>
+    <div class="logo-texto"><span>Pub</span> Praia</div>
+  </header>
+
+  <!-- 🏠 TELA PRINCIPAL -->
+  <section class="hero">
+    <img src="img/logo.png" alt="Pub Praia" class="hero-logo" onerror="this.style.display='none'">
+    <h1>O sabor à beira-mar</h1>
+    <p>Ambiente aconchegante, pratos deliciosos e a melhor vista da Barra do Ceará. Seu momento especial começa aqui.</p>
+    <div class="botoes">
+      <a href="#conheca" class="btn btn-destaque">Conheça mais</a>
+      <a href="https://wa.me/5585996504752" target="_blank" class="btn btn-contorno">Pedir pelo WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- 📝 SOBRE -->
+  <section class="sobre" id="conheca">
+    <div class="container">
+      <div class="secao-titulo">
+        <h2>Nossa História</h2>
+        <div class="linha-dourada"></div>
+      </div>
+      <div class="sobre-conteudo">
+        <p>O <strong>Pub Praia</strong> foi criado para ser o ponto de encontro perfeito. Aqui você encontra boa comida, drinks especiais, música agradável e aquele clima único que só a beira-mar oferece.</p>
+        <p>Seja para um almoço em família, um happy hour com amigos ou um jantar romântico — estamos prontos para receber você com carinho.</p>
+        <div class="aviso-demo">
+          📌 Esta é uma prévia da página inicial. No site completo teremos cardápio digital completo, reserva de mesa e galeria de fotos atualizada!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📸 GALERIA: AMBIENTE + PRATOS -->
+  <section class="galeria">
+    <div class="container">
+      <div class="secao-titulo">
+        <h2>O que você vai encontrar</h2>
+        <div class="linha-dourada"></div>
+      </div>
+      <div class="galeria-grid">
+        
+        <!-- Foto 1: Ambiente -->
+        <div class="foto-card">
+          <div class="foto-card-placeholder">
+            🌅
+            <span style="margin-top:8px">Vista & Ambiente</span>
+          </div>
+          <div class="foto-card-info">
+            <h4>Uma vista especial</h4>
+            <p>Beira-mar com conforto</p>
+          </div>
+        </div>
+
+        <!-- Foto 2: Prato destaque -->
+        <div class="foto-card">
+          <div class="foto-card-placeholder" style="background: linear-gradient(135deg, #B89460, #967240);">
+            🍽️
+            <span style="margin-top:8px">Pratos Especiais</span>
+          </div>
+          <div class="foto-card-info">
+            <h4>Gastronomia de qualidade</h4>
+            <p>Sabores únicos para você</p>
+          </div>
+        </div>
+
+        <!-- Foto 3: Bebidas/Atmosfera -->
+        <div class="foto-card">
+          <div class="foto-card-placeholder" style="background: linear-gradient(135deg, #705840, #503828);">
+            🥂
+            <span style="margin-top:8px">Bebidas & Clima</span>
+          </div>
+          <div class="foto-card-info">
+            <h4>Drinks e boa música</h4>
+            <p>O momento perfeito</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 📍 LOCALIZAÇÃO -->
+  <section class="localizacao">
+    <div class="container">
+      <div class="secao-titulo">
+        <h2>Onde estamos</h2>
+        <div class="linha-dourada"></div>
+      </div>
+      <div class="local-conteudo">
+        <p style="font-size: 1.2rem; font-weight: 500;">📍 Av. Radialista José Lima Verde, 383</p>
+        <p>Barra do Ceará • Fortaleza - CE</p>
+        <p style="margin-top: 15px; opacity: 0.85;">Estacionamento próximo • Ambiente agradável</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Radialista+José+Lima+Verde+383+Barra+do+Ceará" target="_blank" class="btn-mapa">🗺️ Como chegar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💬 CONTATO E HORÁRIOS -->
+  <section class="contato">
+    <div class="container">
+      <div class="secao-titulo">
+        <h2>Venha nos visitar</h2>
+        <div class="linha-dourada"></div>
+      </div>
+      <p><strong>Faça sua reserva ou tire suas dúvidas diretamente pelo WhatsApp</strong></p>
+      <a href="https://wa.me/5585996504752" target="_blank" class="btn-whats">💬 Chamar no WhatsApp</a>
+      <p class="telefone-grande">(85) 99650-4752</p>
+      
+      <div class="horario">
+        <p><strong>⏰ Horário de funcionamento</strong></p>
+        <p><strong>Quarta a Sábado:</strong> 16h às 23h</p>
+        <p><strong>Domingo:</strong> 14h às 23h</p>
+        <p style="font-size: 13px; margin-top: 8px; color: #887766;">*Fechado às Segunda e Terça-feira</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🦶 RODAPÉ -->
+  <footer>
+    <p><strong style="color:#C89018; font-size:18px;">Pub Praia</strong></p>
+    <p>Av. Radialista José Lima Verde, 383 — Barra do Ceará</p>
+    <p>(85) 99650-4752</p>
+    <p class="assinatura">Demonstração desenvolvida por Pixel Code © 2026</p>
+  </footer>
+
+  <!-- Botão WhatsApp fixo -->
+  <a href="https://wa.me/5585996504752" target="_blank" class="whats-fixo">💬</a>
+
+</body>
+</html>
